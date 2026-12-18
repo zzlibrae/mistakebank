@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mistakebank · Python 错题库</title>
+<meta name="description" content="个人 Python 错题库：知识点框架索引、难度索引、自建索引库，以及随机抽题自测。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='4' font-size='24'%3E%F0%9F%93%95%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="home">
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="wordmark" href="index.html">mistakebank<span class="dot">.</span></a>
+    <nav class="mastnav" aria-label="索引库导航">
+      <a href="topics.html">知识框架</a>
+      <a href="levels.html">难度</a>
+      <a href="custom.html">自建库</a>
+      <a href="#quiz">自测</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="hint" id="mastCount">—</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Python Mistake Bank</p>
+    <h1>mistakebank<span class="dot">.</span></h1>
+    <p class="hero-sub">把做错的 Python 题收在这里：按知识框架或难度翻，随手记下自己的坑，再往下滑随机抽题自测。每道错题都按「题目内容 → 错误解法 → 出错原因与漏洞知识点 → 正确答案」拆开。</p>
+  </section>
+
+  <section class="stats" id="stats" aria-label="题库概览"></section>
+
+  <section aria-label="三个错题分类索引库">
+    <div class="index-cards">
+      <a class="index-card" href="topics.html" style="--rank:var(--site-accent)">
+        <span class="num">01 / INDEX</span>
+        <h2>知识点框架索引库</h2>
+        <p class="desc">按 Python 知识框架整理：数据类型、字符串、列表、元组、字典、函数、递归……点开一个板块，只看这一块的错题。</p>
+        <div class="foot-line"><span id="topicsStat">—</span><span class="arrow">进入 →</span></div>
+      </a>
+      <a class="index-card" href="levels.html" style="--rank:var(--d2)">
+        <span class="num">02 / INDEX</span>
+        <h2>难度索引库</h2>
+        <p class="desc">按入门 → 基础 → 进阶 → 困难四档排列，从最简单的开始，一档一档往回捡。</p>
+        <div class="foot-line"><span id="levelsStat">—</span><span class="arrow">进入 →</span></div>
+      </a>
+      <a class="index-card" href="custom.html" style="--rank:var(--d1)">
+        <span class="num">03 / INDEX</span>
+        <h2>自建索引库</h2>
+        <p class="desc">自己的分类自己建：新建分类、给错题起标题、写下心得，保存在本机浏览器里，随时可以改。</p>
+        <div class="foot-line"><span id="customStat">—</span><span class="arrow">进入 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="quiz" aria-label="随机自测">
+    <div class="section-head">
+      <h2>随机自测</h2>
+      <span class="sub">从错题库随机抽一道，先自己想，再翻开解析</span>
+    </div>
+    <div class="quiz">
+      <div class="quiz-controls">
+        <select id="quizLevel" aria-label="自测难度范围">
+          <option value="all">全部难度</option>
+        </select>
+        <select id="quizTopic" aria-label="自测知识板块">
+          <option value="all">全部板块</option>
+        </select>
+        <label class="check"><input type="checkbox" id="quizCustom"> 包含我的自建笔记</label>
+        <button type="button" class="btn" id="quizDraw">抽一题</button>
+        <span class="quiz-note" id="quizStat"></span>
+      </div>
+      <div class="quiz-stage" id="quizStage">
+        <p class="quiz-empty">选好范围后点「抽一题」。题目出现时先别急着看答案，自己把正确写法说一遍。自建笔记在「全部难度 + 全部板块」时参与抽题。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="全部错题">
+    <div class="section-head">
+      <h2>全部错题</h2>
+      <span class="sub">按难度分组，可筛选与搜索</span>
+    </div>
+    <section class="toolbar" aria-label="筛选与排序">
+      <div class="toolbar-row">
+        <span class="toolbar-label">难度</span>
+        <div class="toolbar-row" id="levelChips" style="gap:8px"></div>
+      </div>
+      <div class="toolbar-row">
+        <span class="toolbar-label">知识点</span>
+        <div class="toolbar-row" id="tagChips" style="gap:8px"></div>
+      </div>
+      <div class="toolbar-row">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>
+          <input type="search" id="q" placeholder="搜索标题、题干、知识点标签…" aria-label="搜索错题">
+        </label>
+        <select class="order" id="order" aria-label="排序方向">
+          <option value="asc">由易到难</option>
+          <option value="desc">由难到易</option>
+        </select>
+      </div>
+      <p class="result-line" id="resultLine"></p>
+    </section>
+    <div id="groups"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <span>题库数据在 <code>web/data/questions.js</code>，把新错题发给我即可补充。</span>
+    <span>自建笔记只保存在本机浏览器，不会上传。</span>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+<script src="list.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>难度索引库 · mistakebank</title>
+<meta name="description" content="按入门、基础、进阶、困难四档浏览 Python 错题。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='4' font-size='24'%3E%F0%9F%93%95%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="levels">
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="wordmark" href="index.html">mistakebank<span class="dot">.</span></a>
+    <nav class="mastnav" aria-label="索引库导航">
+      <a href="topics.html">知识框架</a>
+      <a href="levels.html" aria-current="page">难度</a>
+      <a href="custom.html">自建库</a>
+      <a href="index.html#quiz">自测</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="hint">难度索引库</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">首页</a><span>/</span><span>难度索引库</span></nav>
+  <section class="lede">
+    <p class="kicker">Level Index</p>
+    <h1>难度索引库</h1>
+    <p>四档：入门 → 基础 → 进阶 → 困难。条目上保留更细的 L1–L5 徽章，其中进阶档合并了原来的 L3（进阶）和 L4（较高）。点上面的卡片可以跳到对应档位。</p>
+  </section>
+  <div class="level-cards" id="levelCards"></div>
+  <div id="levelGroups"></div>
+</main>
+
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+<script src="levels.js"></script>
+</body>
+</html>

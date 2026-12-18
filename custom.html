@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自建索引库 · mistakebank</title>
+<meta name="description" content="自己创建错题分类，给错误起标题、写心得，保存在本机浏览器。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='4' font-size='24'%3E%F0%9F%93%95%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="custom">
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="wordmark" href="index.html">mistakebank<span class="dot">.</span></a>
+    <nav class="mastnav" aria-label="索引库导航">
+      <a href="topics.html">知识框架</a>
+      <a href="levels.html">难度</a>
+      <a href="custom.html" aria-current="page">自建库</a>
+      <a href="index.html#quiz">自测</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="hint">自建索引库</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">首页</a><span>/</span><span>自建索引库</span></nav>
+  <section class="lede">
+    <p class="kicker">My Own Index</p>
+    <h1>自建索引库</h1>
+    <p>按自己的情况建分类、记错题：给错误起一个标题，把心得写下来，随时可以改。心得支持和题库一样的写法：行内代码、代码块、列表。首页「随机自测」勾选「包含我的自建笔记」后，也会抽到这里记的题。</p>
+  </section>
+  <p class="storage-note" id="storageNote">内容只保存在本机浏览器（localStorage），不会上传；换浏览器或清理站点数据后不会跟随。</p>
+
+  <div class="custom-layout">
+    <aside class="panel" aria-label="我的分类">
+      <h2>我的分类</h2>
+      <div class="col-list" id="colList"></div>
+      <button type="button" class="btn small ghost" id="newColBtn">+ 新建分类</button>
+      <form id="colForm" hidden style="margin-top:12px">
+        <label class="field"><span>分类名</span><input type="text" id="colName" maxlength="30" placeholder="例如：循环、函数、考试错题"></label>
+        <label class="field"><span>分类说明（可空）</span><input type="text" id="colNote" maxlength="80" placeholder="这个分类收什么"></label>
+        <div class="form-actions">
+          <button type="submit" class="btn small" id="colSave">保存分类</button>
+          <button type="button" class="btn small ghost" id="colCancel">取消</button>
+        </div>
+      </form>
+    </aside>
+    <section class="panel" id="customMain" aria-label="分类内容"></section>
+  </div>
+</main>
+
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+<script src="custom.js"></script>
+</body>
+</html>
